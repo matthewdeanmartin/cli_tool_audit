@@ -519,6 +519,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "bandit" },
+    { name = "black" },
     { name = "codespell" },
     { name = "detect-test-pollution" },
     { name = "dont-be-lazy" },
@@ -528,6 +529,7 @@ dev = [
     { name = "hatchling" },
     { name = "hypothesis", extra = ["cli"] },
     { name = "interrogate" },
+    { name = "isort" },
     { name = "jiggle-version" },
     { name = "keepachangelog-manager-fork" },
     { name = "keepachangelog-manager-fork", extra = ["fast"], marker = "python_full_version < '3.15'" },
@@ -578,6 +580,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "bandit" },
+    { name = "black" },
     { name = "codespell", specifier = ">=2.2.6" },
     { name = "detect-test-pollution" },
     { name = "dont-be-lazy", specifier = ">=0.1.2" },
@@ -587,6 +590,7 @@ dev = [
     { name = "hatchling" },
     { name = "hypothesis", extras = ["cli"] },
     { name = "interrogate", specifier = ">=1.5.0" },
+    { name = "isort" },
     { name = "jiggle-version", specifier = ">=2.1.0" },
     { name = "keepachangelog-manager-fork", extras = ["fast"], marker = "python_full_version < '3.15'", specifier = ">=6.8.0" },
     { name = "keepachangelog-manager-fork", extras = ["stdlib"], marker = "python_full_version >= '3.15'", specifier = ">=6.8.0" },

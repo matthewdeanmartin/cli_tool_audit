@@ -1,12 +1,12 @@
-# if you wrap everything in poetry run, it runs slower.
-VENV := if env_var_or_default("VIRTUAL_ENV","") !="" { "" } else { "poetry run " }
+# if you wrap everything in uv run, it runs slower.
+VENV := if env_var_or_default("VIRTUAL_ENV","") !="" { "" } else { "uv run " }
 
 PROJECT := "cli_tool_audit"
 
 [doc("Install dependencies")]
 lock:
 	@echo "Installing dependencies"
-	@poetry lock && poetry install --with dev --sync
+	@uv sync --all-extras
 
 [doc("Clean compiled")]
 clean:
@@ -27,7 +27,7 @@ isort:
 
 [doc("Format python with black")]
 black: isort
-	{{VENV}} metametameta poetry
+	{{VENV}} metametameta pep621
 	{{VENV}} black cli_tool_audit --exclude .venv
 	{{VENV}} black tests --exclude .venv
 	# {{VENV}} black scripts --exclude .venv
@@ -50,7 +50,7 @@ check: mypy pylint bandit test pre
 
 [doc("Build (zip) the python package")]
 zip: test
-	rm -rf dist && poetry build
+	rm -rf dist && uv build
 
 [doc("Checks excluding documentation")]
 mypy:
